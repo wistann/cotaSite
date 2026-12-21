@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Scot Cota — Portland-based graphic artist, animator and creative professional.">
+<title>Scot Cota | Creative Portfolio</title>
+
+<style>
+:root {
+  --bg: #111214;
+  --panel: #1b1d20;
+  --text: #f3f1ed;
+  --muted: #a4a4a1;
+  --accent: #d8a76c;
+  --line: #333538;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(17,18,20,.94);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+nav { display: flex; gap: 26px; }
+
+nav a {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+nav a:hover { color: var(--accent); }
+
+.hero {
+  padding: 115px 10% 100px;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 9vw, 120px);
+  line-height: .95;
+  letter-spacing: -6px;
+  margin: 30px 0;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+.hero-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 23px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero-link:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+section {
+  padding: 75px 10%;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project {
+  min-height: 270px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  transition: transform .25s, border-color .25s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.project .number {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.project h3 {
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+
+.project p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+.project:nth-child(2) {
+  background: linear-gradient(135deg,#27251f,#17191c);
+}
+
+.project:nth-child(3) {
+  background: linear-gradient(135deg,#20272a,#17191c);
+}
+
+.project:nth-child(4) {
+  background: linear-gradient(135deg,#30241f,#17191c);
+}
+
+.about {
+  background: #191a1c;
+  max-width: none;
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+.about-inner {
+  max-width: 1160px;
+  margin: auto;
+}
+
+.about h2 {
+  font-size: 42px;
+  letter-spacing: -2px;
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 850px;
+}
+
+footer {
+  padding: 45px 10%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+
+@media(max-width:700px) {
+  header { padding: 18px 5%; }
+  nav { gap: 12px; }
+  nav a { font-size: 9px; }
+  .hero { padding: 85px 7%; }
+  .hero h1 { letter-spacing: -3px; }
+  section { padding: 55px 7%; }
+  .grid { grid-template-columns: 1fr; }
+  .project { min-height: 220px; }
+  .section-heading h2 { font-size: 24px; }
+  footer { padding: 30px 7%; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">SCOT COTA.</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#art">Art</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="eyebrow">Portland, Oregon · Creative Professional</div>
+
+  <h1>MAKE<br>
+  <span>THINGS.</span><br>
+  MAKE THEM<br>
+  MATTER.</h1>
+
+  <p>
+    Graphic artist, animator and creative problem solver.
+    More than 20 years of turning ideas into things people
+    can see, experience and remember.
+  </p>
+
+  <a class="hero-link" href="#work">Explore selected work ↓</a>
+</div>
+
+<section id="work">
+  <div class="section-heading">
+    <h2>Selected Work</h2>
+    <span>01 — CREATIVE PRODUCTION</span>
+  </div>
+
+  <div class="grid">
+    <a class="project" href="#about">
+      <div class="number">01 / DESIGN</div>
+      <h3>Graphic Design</h3>
+      <p>Posters, branding, advertising and visual communication.</p>
+    </a>
+
+    <a class="project" href="#about">
+      <div class="number">02 / ANIMATION</div>
+      <h3>Animation & Games</h3>
+      <p>Character animation, production and interactive entertainment.</p>
+    </a>
+
+    <a class="project" href="#about">
+      <div class="number">03 / PRODUCTION</div>
+      <h3>Print & Production</h3>
+      <p>Prepress, print preparation and production artwork.</p>
+    </a>
+
+    <a class="project" href="#about">
+      <div class="number">04 / MOTION</div>
+      <h3>Motion & Digital</h3>
+      <p>Motion graphics, digital media and animated content.</p>
+    </a>
+  </div>
+</section>
+
+<section id="art">
+  <div class="section-heading">
+    <h2>Beyond the Brief</h2>
+    <span>02 — PERSONAL ARTWORK</span>
+  </div>
+
+  <div class="grid">
+    <a class="project" href="#about">
+      <div class="number">05 / FINE ART</div>
+      <h3>Painting & Illustration</h3>
+      <p>Personal artwork, watercolor and expressive illustration.</p>
+    </a>
+
+    <a class="project" href="#about">
+      <div class="number">06 / TRADITIONAL MEDIA</div>
+      <h3>Graphite & Charcoal</h3>
+      <p>Portraits, observational drawing and traditional studies.</p>
+    </a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="eyebrow">A little about me</div>
+    <h2>Creative by nature.<br>Production minded by experience.</h2>
+
+    <p>
+      I've been working in creative production since 2003,
+      beginning with stop-motion animation at Will Vinton Studios.
+      My career has taken me through television, video games,
+      graphic design, print production and motion capture.
+    </p>
+
+    <p>
+      I spent more than a decade at EA/Maxis working on
+      The Sims franchise, eventually taking on a leadership role.
+      Today, my interests continue to span graphic design,
+      animation, illustration and visual storytelling.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2027 Scot Cota</span>
+  <span>PORTLAND, OREGON</span>
+</footer>
+
+</body>
+</html>
