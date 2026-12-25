@@ -154,7 +154,6 @@ footer {
   <a class="artwork" href="images/watercolor/WCcharlie.jpg" target="_blank"><img src="images/watercolor/WCcharlie.jpg" alt="Watercolor artwork: WCcharlie.jpg" loading="lazy"><span class="filename">WCcharlie.jpg</span></a>
 <a class="artwork" href="images/watercolor/WCcrabDinner.jpg" target="_blank"><img src="images/watercolor/WCcrabDinner.jpg" alt="Watercolor artwork: WCcrabDinner.jpg" loading="lazy"><span class="filename">WCcrabDinner.jpg</span></a>
 <a class="artwork" href="images/watercolor/WChollyFIN.jpg" target="_blank"><img src="images/watercolor/WChollyFIN.jpg" alt="Watercolor artwork: WChollyFIN.jpg" loading="lazy"><span class="filename">WChollyFIN.jpg</span></a>
-<a class="artwork" href="images/watercolor/WChollyFIN02.jpg" target="_blank"><img src="images/watercolor/WChollyFIN02.jpg" alt="Watercolor artwork: WChollyFIN02.jpg" loading="lazy"><span class="filename">WChollyFIN02.jpg</span></a>
 <a class="artwork" href="images/watercolor/WChospitalRoom.jpg" target="_blank"><img src="images/watercolor/WChospitalRoom.jpg" alt="Watercolor artwork: WChospitalRoom.jpg" loading="lazy"><span class="filename">WChospitalRoom.jpg</span></a>
 <a class="artwork" href="images/watercolor/WCjasper.jpg" target="_blank"><img src="images/watercolor/WCjasper.jpg" alt="Watercolor artwork: WCjasper.jpg" loading="lazy"><span class="filename">WCjasper.jpg</span></a>
 <a class="artwork" href="images/watercolor/WCotterBeach.jpg" target="_blank"><img src="images/watercolor/WCotterBeach.jpg" alt="Watercolor artwork: WCotterBeach.jpg" loading="lazy"><span class="filename">WCotterBeach.jpg</span></a>
@@ -191,13 +190,34 @@ footer {
 }
 
 .lightbox img {
-    max-width: 95%;
+    max-width: 88%;
     max-height: 90vh;
     width: auto;
     height: auto;
     object-fit: contain;
     cursor: default;
     box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+}
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(20,20,20,.65);
+    color: white;
+    font-size: 34px;
+    line-height: 1;
+    padding: 12px 17px;
+    cursor: pointer;
+}
+.lightbox-arrow:hover { background: var(--accent); color: #111; }
+.lightbox-prev { left: 22px; }
+.lightbox-next { right: 22px; }
+@media (max-width: 520px) {
+  .lightbox { padding: 12px; }
+  .lightbox-arrow { font-size: 25px; padding: 10px 13px; }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
 }
 
 .lightbox-close {
@@ -211,33 +231,53 @@ footer {
 </style>
 
 <div class="lightbox" id="lightbox">
-    <span class="lightbox-close">&times;</span>
+    <span class="lightbox-close" aria-label="Close artwork">&times;</span>
+    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous artwork">‹</button>
     <img id="lightbox-image" src="" alt="Enlarged artwork">
+    <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next artwork">›</button>
 </div>
 
 
 <script>
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
-
+const artworkLinks = Array.from(document.querySelectorAll('.gallery a.artwork'));
+let currentArtwork = 0;
 let zoomed = false;
 
-document.querySelectorAll('.gallery a.artwork').forEach(link => {
+function showArtwork(index) {
+    currentArtwork = (index + artworkLinks.length) % artworkLinks.length;
+    lightboxImage.src = artworkLinks[currentArtwork].href;
+    lightboxImage.alt = artworkLinks[currentArtwork].querySelector('img').alt;
+    zoomed = false;
+    lightboxImage.style.transform = 'scale(1)';
+    lightboxImage.style.cursor = 'zoom-in';
+}
+
+artworkLinks.forEach((link, index) => {
     link.addEventListener('click', function(event) {
         event.preventDefault();
-        lightboxImage.src = this.href;
+        showArtwork(index);
         lightbox.classList.add('active');
-        zoomed = false;
-        lightboxImage.style.transform = 'scale(1)';
-        lightboxImage.style.cursor = 'zoom-in';
     });
+});
+
+function moveArtwork(direction) {
+    showArtwork(currentArtwork + direction);
+}
+
+document.querySelector('.lightbox-prev').addEventListener('click', event => {
+    event.stopPropagation();
+    moveArtwork(-1);
+});
+document.querySelector('.lightbox-next').addEventListener('click', event => {
+    event.stopPropagation();
+    moveArtwork(1);
 });
 
 lightboxImage.addEventListener('click', function(event) {
     event.stopPropagation();
-
     zoomed = !zoomed;
-
     this.style.transform = zoomed ? 'scale(2)' : 'scale(1)';
     this.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
 });
@@ -249,15 +289,16 @@ function closeLightbox() {
 }
 
 lightbox.addEventListener('click', function(event) {
-    if (event.target !== lightboxImage) {
+    if (event.target !== lightboxImage && !event.target.closest('.lightbox-arrow')) {
         closeLightbox();
     }
 });
 
 document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        closeLightbox();
-    }
+    if (!lightbox.classList.contains('active')) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') moveArtwork(-1);
+    if (event.key === 'ArrowRight') moveArtwork(1);
 });
 </script>
 
