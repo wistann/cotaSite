@@ -104,6 +104,23 @@ footer {
 @media (max-width: 520px) {
   .gallery { grid-template-columns: 1fr; }
 }
+
+.gallery-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.gallery-navigation a {
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.gallery-navigation a:hover { color: var(--accent); }
+
 </style>
 
 </head>
@@ -134,7 +151,11 @@ footer {
 </main>
 
 <footer>
-  © Scot Cota · Creative Portfolio
+  <nav class="gallery-navigation" aria-label="Gallery navigation">
+    <a href="index.html">← BACK TO WEBSITE</a>
+    <a href="index.html#art">← BACK TO ART GALLERY</a>
+  </nav>
+  <p>© Scot Cota · Creative Portfolio</p>
 </footer>
 
 <style>
