@@ -207,7 +207,11 @@ footer {
     <a class="artwork" href="images/graphite/GRyusunBetterWip02.jpg" target="_blank"><img src="images/graphite/GRyusunBetterWip02.jpg" alt="Graphite artwork: GRyusunBetterWip02.jpg" loading="lazy"><span class="filename">GRyusunBetterWip02.jpg</span></a>
   
 
-  </div>
+      <a class="artwork process-launcher" href="#water-glass-process" data-process="water-glass-process">
+      <img src="images/graphite/GRwaterGlassRefractFIN03.jpg" alt="Water Glass finished graphite drawing" loading="lazy">
+      <span class="filename">Water Glass · View 9 stages</span>
+    </a>
+</div>
 
   <div class="process-source" id="primrose-process" aria-hidden="true">
 <div class="gallery process-gallery">
@@ -218,9 +222,8 @@ footer {
     </div>
   </div>
 
-  <section class="process-section" id="water-glass-process">
-    <div class="process-heading"><h2>Water Glass</h2><p>Click the image, then use the left and right arrow keys to cycle through the process.</p></div>
-    <div class="gallery process-gallery">
+  <div class="process-source" id="water-glass-process" aria-hidden="true">
+<div class="gallery process-gallery">
       <a class="artwork process-step process-hero" href="images/graphite/GRwaterGlassWIPearly.jpg" target="_blank"><img src="images/graphite/GRwaterGlassWIPearly.jpg" alt="Water Glass process image 1: GRwaterGlassWIPearly.jpg" loading="lazy"><span class="filename">GRwaterGlassWIPearly.jpg</span></a>
       <a class="artwork process-step" href="images/graphite/GRwaterglassWIP04.jpg" target="_blank" aria-hidden="true" tabindex="-1"><img src="images/graphite/GRwaterglassWIP04.jpg" alt="Water Glass process image 2: GRwaterglassWIP04.jpg" loading="lazy"><span class="filename">GRwaterglassWIP04.jpg</span></a>
       <a class="artwork process-step" href="images/graphite/GRwaterglassRefractWIP.jpg" target="_blank" aria-hidden="true" tabindex="-1"><img src="images/graphite/GRwaterglassRefractWIP.jpg" alt="Water Glass process image 3: GRwaterglassRefractWIP.jpg" loading="lazy"><span class="filename">GRwaterglassRefractWIP.jpg</span></a>
@@ -231,7 +234,7 @@ footer {
       <a class="artwork process-step" href="images/graphite/GRwaterGlassRefrctFIN.jpg" target="_blank" aria-hidden="true" tabindex="-1"><img src="images/graphite/GRwaterGlassRefrctFIN.jpg" alt="Water Glass process image 8: GRwaterGlassRefrctFIN.jpg" loading="lazy"><span class="filename">GRwaterGlassRefrctFIN.jpg</span></a>
       <a class="artwork process-step" href="images/graphite/GRwaterGlassRefractFIN03.jpg" target="_blank" aria-hidden="true" tabindex="-1"><img src="images/graphite/GRwaterGlassRefractFIN03.jpg" alt="Water Glass process image 9: GRwaterGlassRefractFIN03.jpg" loading="lazy"><span class="filename">GRwaterGlassRefractFIN03.jpg</span></a>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
@@ -321,7 +324,7 @@ document.querySelectorAll('.gallery a.artwork').forEach(link => {
       const source = document.getElementById(this.dataset.process);
       activeItems = Array.from(source.querySelectorAll('a.artwork'));
       showItem(0);
-      lightboxCaption.textContent = 'Primrose Triangle · ' + lightboxCaption.textContent + ' · Use ← → arrow keys to cycle';
+      lightboxCaption.textContent = (this.dataset.process === 'primrose-process' ? 'Primrose Triangle' : 'Water Glass') + ' · ' + lightboxCaption.textContent + ' · Use arrow keys to cycle';
     } else {
       activeItems = Array.from(this.closest('.gallery').querySelectorAll('a.artwork'));
       showItem(activeItems.indexOf(this));
