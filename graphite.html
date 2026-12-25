@@ -147,6 +147,32 @@ footer {
 .process-gallery .process-hero { grid-column: 1 / -1; max-width: 760px; width: 100%; margin: 0 auto; }
 .process-gallery .process-hero img { height: min(560px, 62vw); }
 .process-gallery .process-hero .filename { font-size: 12px; }
+
+/* Compact artwork overview. Clicking a tile still opens the existing lightbox. */
+.gallery:not(.process-gallery) {
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
+}
+.gallery:not(.process-gallery) .artwork {
+  min-height: 0;
+  padding: 9px;
+}
+.gallery:not(.process-gallery) .artwork img {
+  height: 190px;
+  width: 100%;
+  object-fit: contain;
+}
+.gallery:not(.process-gallery) .filename {
+  font-size: 10px;
+  padding-top: 9px;
+}
+@media (max-width: 520px) {
+  .gallery:not(.process-gallery) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .gallery:not(.process-gallery) .artwork img { height: 145px; }
+}
 </style>
 
 </head>
