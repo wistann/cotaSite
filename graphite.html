@@ -139,6 +139,10 @@ footer {
 
 .gallery-navigation a:hover { color: var(--accent); }
 
+.process-source { display: none; }
+.process-launcher { text-decoration: none; }
+.process-launcher img { height: 380px; }
+.process-launcher .filename { font-size: 12px; }
 .process-gallery .process-step:not(:first-child) { display: none; }
 .process-gallery .process-hero { grid-column: 1 / -1; max-width: 760px; width: 100%; margin: 0 auto; }
 .process-gallery .process-hero img { height: min(560px, 62vw); }
@@ -197,17 +201,21 @@ footer {
     <a class="artwork" href="images/graphite/GRyusunBeggerWIP2.jpg" target="_blank"><img src="images/graphite/GRyusunBeggerWIP2.jpg" alt="Graphite artwork: GRyusunBeggerWIP2.jpg" loading="lazy"><span class="filename">GRyusunBeggerWIP2.jpg</span></a>
     <a class="artwork" href="images/graphite/GRyusunBeggerWIPboard.jpg" target="_blank"><img src="images/graphite/GRyusunBeggerWIPboard.jpg" alt="Graphite artwork: GRyusunBeggerWIPboard.jpg" loading="lazy"><span class="filename">GRyusunBeggerWIPboard.jpg</span></a>
     <a class="artwork" href="images/graphite/GRyusunBetterWip02.jpg" target="_blank"><img src="images/graphite/GRyusunBetterWip02.jpg" alt="Graphite artwork: GRyusunBetterWip02.jpg" loading="lazy"><span class="filename">GRyusunBetterWip02.jpg</span></a>
+  
+<a class="artwork process-launcher" href="#primrose-process" data-process="primrose-process">
+      <img src="images/graphite/GRprimroseTriFIN03.jpg" alt="Primrose Triangle finished graphite drawing" loading="lazy">
+      <span class="filename">Primrose Triangle · View 4 stages</span>
+    </a>
   </div>
 
-  <section class="process-section" id="primrose-process">
-    <div class="process-heading"><h2>Primrose Triangle</h2><p>Click the image, then use the left and right arrow keys to cycle through the process.</p></div>
-    <div class="gallery process-gallery">
+  <div class="process-source" id="primrose-process" aria-hidden="true">
+<div class="gallery process-gallery">
       <a class="artwork process-step process-hero" href="images/graphite/GRprimroseTriWIP.jpg" target="_blank"><img src="images/graphite/GRprimroseTriWIP.jpg" alt="Primrose Triangle process image 1: GRprimroseTriWIP.jpg" loading="lazy"><span class="filename">GRprimroseTriWIP.jpg</span></a>
       <a class="artwork process-step" href="images/graphite/GRprimroseTriProgress.jpg" target="_blank" aria-hidden="true" tabindex="-1"><img src="images/graphite/GRprimroseTriProgress.jpg" alt="Primrose Triangle process image 2: GRprimroseTriProgress.jpg" loading="lazy"><span class="filename">GRprimroseTriProgress.jpg</span></a>
       <a class="artwork process-step" href="images/graphite/GRprimroseTriFIN.jpg" target="_blank" aria-hidden="true" tabindex="-1"><img src="images/graphite/GRprimroseTriFIN.jpg" alt="Primrose Triangle process image 3: GRprimroseTriFIN.jpg" loading="lazy"><span class="filename">GRprimroseTriFIN.jpg</span></a>
       <a class="artwork process-step" href="images/graphite/GRprimroseTriFIN03.jpg" target="_blank" aria-hidden="true" tabindex="-1"><img src="images/graphite/GRprimroseTriFIN03.jpg" alt="Primrose Triangle process image 4: GRprimroseTriFIN03.jpg" loading="lazy"><span class="filename">GRprimroseTriFIN03.jpg</span></a>
     </div>
-  </section>
+  </div>
 
   <section class="process-section" id="water-glass-process">
     <div class="process-heading"><h2>Water Glass</h2><p>Click the image, then use the left and right arrow keys to cycle through the process.</p></div>
@@ -308,8 +316,15 @@ function showItem(index) {
 document.querySelectorAll('.gallery a.artwork').forEach(link => {
   link.addEventListener('click', function(event) {
     event.preventDefault();
-    activeItems = Array.from(this.closest('.gallery').querySelectorAll('a.artwork'));
-    showItem(activeItems.indexOf(this));
+    if (this.dataset.process) {
+      const source = document.getElementById(this.dataset.process);
+      activeItems = Array.from(source.querySelectorAll('a.artwork'));
+      showItem(0);
+      lightboxCaption.textContent = 'Primrose Triangle · ' + lightboxCaption.textContent + ' · Use ← → arrow keys to cycle';
+    } else {
+      activeItems = Array.from(this.closest('.gallery').querySelectorAll('a.artwork'));
+      showItem(activeItems.indexOf(this));
+    }
     lightbox.classList.add('active');
   });
 });
