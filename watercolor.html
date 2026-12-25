@@ -63,18 +63,20 @@ h1 {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
 }
 
 .artwork {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  padding: 12px;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 9px;
   background: var(--panel);
   border: 1px solid var(--line);
+  text-decoration: none;
   transition: border-color .25s, transform .25s;
 }
 
@@ -86,8 +88,20 @@ h1 {
 .artwork img {
   display: block;
   width: 100%;
-  height: 380px;
+  height: 190px;
   object-fit: contain;
+}
+.filename {
+  display: block;
+  padding-top: 9px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .artwork img { height: 145px; }
 }
 
 footer {
@@ -137,16 +151,16 @@ footer {
   <p class="intro">Traditional drawing, studies and observational artwork.</p>
 
   <div class="gallery">
-  <a class="artwork" href="images/watercolor/WCcharlie.jpg" target="_blank"><img src="images/watercolor/WCcharlie.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WCcrabDinner.jpg" target="_blank"><img src="images/watercolor/WCcrabDinner.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WChollyFIN.jpg" target="_blank"><img src="images/watercolor/WChollyFIN.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WChollyFIN02.jpg" target="_blank"><img src="images/watercolor/WChollyFIN02.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WChospitalRoom.jpg" target="_blank"><img src="images/watercolor/WChospitalRoom.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WCjasper.jpg" target="_blank"><img src="images/watercolor/WCjasper.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WCotterBeach.jpg" target="_blank"><img src="images/watercolor/WCotterBeach.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WCotterCrest.jpg" target="_blank"><img src="images/watercolor/WCotterCrest.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WCtinaPuppers.jpg" target="_blank"><img src="images/watercolor/WCtinaPuppers.jpg" alt="Watercolor artwork" loading="lazy"></a>
-<a class="artwork" href="images/watercolor/WCtucker.jpg" target="_blank"><img src="images/watercolor/WCtucker.jpg" alt="Watercolor artwork" loading="lazy"></a>
+  <a class="artwork" href="images/watercolor/WCcharlie.jpg" target="_blank"><img src="images/watercolor/WCcharlie.jpg" alt="Watercolor artwork: WCcharlie.jpg" loading="lazy"><span class="filename">WCcharlie.jpg</span></a>
+<a class="artwork" href="images/watercolor/WCcrabDinner.jpg" target="_blank"><img src="images/watercolor/WCcrabDinner.jpg" alt="Watercolor artwork: WCcrabDinner.jpg" loading="lazy"><span class="filename">WCcrabDinner.jpg</span></a>
+<a class="artwork" href="images/watercolor/WChollyFIN.jpg" target="_blank"><img src="images/watercolor/WChollyFIN.jpg" alt="Watercolor artwork: WChollyFIN.jpg" loading="lazy"><span class="filename">WChollyFIN.jpg</span></a>
+<a class="artwork" href="images/watercolor/WChollyFIN02.jpg" target="_blank"><img src="images/watercolor/WChollyFIN02.jpg" alt="Watercolor artwork: WChollyFIN02.jpg" loading="lazy"><span class="filename">WChollyFIN02.jpg</span></a>
+<a class="artwork" href="images/watercolor/WChospitalRoom.jpg" target="_blank"><img src="images/watercolor/WChospitalRoom.jpg" alt="Watercolor artwork: WChospitalRoom.jpg" loading="lazy"><span class="filename">WChospitalRoom.jpg</span></a>
+<a class="artwork" href="images/watercolor/WCjasper.jpg" target="_blank"><img src="images/watercolor/WCjasper.jpg" alt="Watercolor artwork: WCjasper.jpg" loading="lazy"><span class="filename">WCjasper.jpg</span></a>
+<a class="artwork" href="images/watercolor/WCotterBeach.jpg" target="_blank"><img src="images/watercolor/WCotterBeach.jpg" alt="Watercolor artwork: WCotterBeach.jpg" loading="lazy"><span class="filename">WCotterBeach.jpg</span></a>
+<a class="artwork" href="images/watercolor/WCotterCrest.jpg" target="_blank"><img src="images/watercolor/WCotterCrest.jpg" alt="Watercolor artwork: WCotterCrest.jpg" loading="lazy"><span class="filename">WCotterCrest.jpg</span></a>
+<a class="artwork" href="images/watercolor/WCtinaPuppers.jpg" target="_blank"><img src="images/watercolor/WCtinaPuppers.jpg" alt="Watercolor artwork: WCtinaPuppers.jpg" loading="lazy"><span class="filename">WCtinaPuppers.jpg</span></a>
+<a class="artwork" href="images/watercolor/WCtucker.jpg" target="_blank"><img src="images/watercolor/WCtucker.jpg" alt="Watercolor artwork: WCtucker.jpg" loading="lazy"><span class="filename">WCtucker.jpg</span></a>
   </div>
 </main>
 
